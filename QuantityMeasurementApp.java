@@ -1,9 +1,11 @@
 public class QuantityMeasurementApp {
 
-    // ===== ENUM for Units =====
+    // ===== ENUM (UPDATED) =====
     enum LengthUnit {
         FEET(1.0),
-        INCH(1.0 / 12.0);  // 1 inch = 1/12 feet
+        INCH(1.0 / 12.0),
+        YARDS(3.0),                  // 1 yard = 3 feet
+        CENTIMETERS(0.0328084);      // 1 cm = 0.0328084 feet
 
         private final double toFeet;
 
@@ -16,7 +18,7 @@ public class QuantityMeasurementApp {
         }
     }
 
-    // ===== Generic Quantity Class =====
+    // ===== SAME CLASS (NO CHANGE) =====
     static class QuantityLength {
         private final double value;
         private final LengthUnit unit;
@@ -30,7 +32,7 @@ public class QuantityMeasurementApp {
         }
 
         private double toBaseUnit() {
-            return unit.toFeet(value); // convert to feet
+            return unit.toFeet(value);
         }
 
         @Override
@@ -39,24 +41,24 @@ public class QuantityMeasurementApp {
             if (obj == null || getClass() != obj.getClass()) return false;
 
             QuantityLength other = (QuantityLength) obj;
-
             return Double.compare(this.toBaseUnit(), other.toBaseUnit()) == 0;
         }
     }
 
-    // ===== Main =====
+    // ===== MAIN =====
     public static void main(String[] args) {
 
-        QuantityLength q1 = new QuantityLength(1.0, LengthUnit.FEET);
-        QuantityLength q2 = new QuantityLength(12.0, LengthUnit.INCH);
+        var yardToFeet = new QuantityLength(1.0, LengthUnit.YARDS);
+        var feet = new QuantityLength(3.0, LengthUnit.FEET);
 
-        QuantityLength q3 = new QuantityLength(1.0, LengthUnit.INCH);
-        QuantityLength q4 = new QuantityLength(1.0, LengthUnit.INCH);
+        var yardToInch = new QuantityLength(1.0, LengthUnit.YARDS);
+        var inch = new QuantityLength(36.0, LengthUnit.INCH);
 
-        System.out.println("Input: 1 ft and 12 inch");
-        System.out.println("Output: Equal (" + q1.equals(q2) + ")");
+        var cmToInch = new QuantityLength(1.0, LengthUnit.CENTIMETERS);
+        var inchVal = new QuantityLength(0.393701, LengthUnit.INCH);
 
-        System.out.println("Input: 1 inch and 1 inch");
-        System.out.println("Output: Equal (" + q3.equals(q4) + ")");
+        System.out.println("1 yard == 3 feet: " + yardToFeet.equals(feet));
+        System.out.println("1 yard == 36 inch: " + yardToInch.equals(inch));
+        System.out.println("1 cm == 0.393701 inch: " + cmToInch.equals(inchVal));
     }
 }
